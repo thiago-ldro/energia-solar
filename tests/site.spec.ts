@@ -34,17 +34,15 @@ test('menu móvel e trilhas alteram a vantagem em foco', async ({ page }) => {
   await expect(page.locator('#benefit-description')).toContainText('inspeção e limpeza')
 })
 
-test('a luz percorre as trilhas e realça a vantagem sob o cursor', async ({ page }) => {
+test('os botões preservam a borda elétrica e os atalhos selecionam a vantagem', async ({ page }) => {
   await page.setViewportSize({ width:1440,height:900 })
   await page.emulateMedia({ reducedMotion:'no-preference' })
   await page.goto('/')
-  await expect(page.locator('.charge-light')).toHaveCSS('animation-name','collect-light')
-  await page.locator('.hero-node.node-0').hover()
-  const wire = page.locator('.circuit-hero .wire.is-active')
-  await expect(wire).toHaveCount(1)
-  await expect(wire.locator('.wire-pulse')).toHaveCSS('animation-name','current-active')
-  await page.getByRole('link',{name:'Economia',exact:true}).click()
+  const button = page.getByRole('link',{name:'Simular minha economia'}).first()
+  expect(await button.evaluate(el => getComputedStyle(el,'::before').animationName)).toBe('electric-orbit')
+  await page.getByRole('navigation',{name:'Benefícios em destaque'}).getByRole('link',{name:'Valorização'}).click()
   await expect(page.locator('.energy-board')).toHaveClass(/entered/)
+  await expect(page.getByRole('button',{name:'Valorização do imóvel'})).toHaveAttribute('aria-pressed','true')
   await expect(page.locator('.circuit-board .wire-draw').first()).toHaveCSS('animation-name','trace-wire')
 })
 
@@ -122,7 +120,7 @@ test('a build carrega sem erros e se adapta a cinco larguras', async ({ page }) 
   page.on('requestfailed', request => issues.push(request.failure()?.errorText ?? 'Falha no recurso'))
   await page.goto('/')
   await expect(page.getByRole('heading',{name:'O sol trabalha. Você economiza.'})).toBeVisible()
-  await page.waitForFunction(() => document.querySelector<HTMLImageElement>('.cell-texture')?.naturalWidth)
+  await page.waitForFunction(() => document.querySelector<HTMLImageElement>('.hero-photo img')?.naturalWidth)
   for (const width of [320,390,768,1024,1440]) {
     await page.setViewportSize({ width,height:860 })
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
