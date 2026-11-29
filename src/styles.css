@@ -280,7 +280,6 @@ img { display: block; max-width: 100%; }
   .entered:not(.energy-board) { animation: entrance .6s cubic-bezier(.21,.75,.26,1) both; }
   .flow.entered::before { animation: trace-across .95s ease-out both; transform-origin: left; }
   .scroll-link svg { animation: drift .8s ease-in-out alternate 6; }
-  .hero-actions .button-sun,.final-call .button-sun { animation: button-glow 2.9s ease-in-out 3; }
   .final-inner.entered::after { content: ''; position: absolute; pointer-events: none; inset: 0; border-radius: inherit; border: 1px solid #ffe786c0; mask-image: linear-gradient(90deg,transparent 27%,black,transparent 73%); mask-size: 250% 100%; animation: border-energy 2.6s linear 3; }
   @supports (animation-timeline: view()) {
     .about-image img { height: 114%; top: -7%; animation: parallax linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; }
@@ -296,7 +295,6 @@ img { display: block; max-width: 100%; }
   @keyframes parallax { from { translate: 0 -5%; } to { translate: 0 5%; } }
   @keyframes trace-across { from { transform: scaleX(0); } }
   @keyframes drift { to { translate: 0 3px; } }
-  @keyframes button-glow { 48% { box-shadow: 0 0 0 4px #ffd65025, 0 0 26px #ffd65032; } }
   @keyframes border-energy { from { mask-position: 100% 0; } to { mask-position: 0 0; } }
 }
 @media (max-width: 1120px) {

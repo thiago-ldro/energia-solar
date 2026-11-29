@@ -44,7 +44,8 @@ export function validateSimulation(values: Simulation) {
 
 export function validateLead(values: Lead) {
   const errors: Issues<Lead> = common(values)
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) errors.email = 'Informe um e-mail válido.'
+  const email = values.email.trim()
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.email = 'Informe um e-mail válido.'
   if (!(leadTypes as readonly string[]).includes(values.type)) errors.type = 'Selecione um tipo de projeto.'
   if (values.message.trim().length < 8) errors.message = 'Conte um pouco mais sobre seu projeto.'
   return errors
@@ -53,15 +54,17 @@ export function validateLead(values: Lead) {
 export function leadText(values: Lead) {
   const line = (value: string) => value.trim().replace(/\s+/g, ' ')
   return [
-    'Olá, equipe da ' + company.name + '! Gostaria de solicitar um orçamento de energia solar.',
+    '☀️ Olá, equipe da ' + company.name + '! Gostaria de solicitar um orçamento de energia solar.',
     '',
+    '📋 Dados para orçamento',
     '👤 Nome: ' + line(values.name),
     '📱 WhatsApp: ' + line(values.phone),
-    '✉️ E-mail: ' + line(values.email),
+    ...(values.email.trim() ? ['✉️ E-mail: ' + line(values.email)] : []),
     '📍 Cidade: ' + line(values.city),
-    '☀️ Projeto: ' + values.type,
+    '🔋 Tipo de projeto: ' + values.type,
     '',
-    'Mensagem: ' + values.message.trim(),
+    '💬 Sobre meu projeto',
+    values.message.trim(),
   ].join('\n')
 }
 

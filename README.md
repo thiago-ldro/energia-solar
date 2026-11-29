@@ -1,6 +1,6 @@
 # Hélio Solar
 
-Site institucional e comercial para energia fotovoltaica. A experiência conecta um módulo iluminado a uma rede interativa de vantagens. Inclui serviços, projetos com filtros, simulador de economia e ficha de orçamento.
+Site institucional e comercial para energia fotovoltaica. A experiência liga um módulo flutuante a uma rede de vantagens e a maquetes interativas de residência, cidade, instalação e componentes fotovoltaicos. Inclui ciclo dia e noite, medidor, comparação antes e depois, simulador financeiro, galeria com filtros e ficha de orçamento.
 
 A marca Hélio Solar, o módulo e as imagens de instalações são demonstrativos. Projetos ilustrativos ficam identificados na galeria. Avaliações aparecem apenas quando cadastradas.
 
@@ -28,7 +28,9 @@ Para os testes de interface, use `npx playwright install chromium`, gere a build
 
 ## Simulação e contato
 
-O simulador multiplica o valor informado pelo percentual que o visitante escolheu e projeta esse cenário por 12 meses. O valor inicial de 60% é uma premissa editável para demonstração, sem estimativa de geração, dimensionamento, tarifa ou promessa de economia. A ficha pode copiar os dados de consumo para o orçamento, sempre a pedido do visitante.
+O simulador calcula o cenário imediatamente, sem cadastro. Compara tarifas constantes, autoconsumo, compensação com Fio B, encargos fixos e disponibilidade, dimensionamento preliminar, degradação e manutenção. O gráfico inclui a instalação e o custo anual de manutenção. Cidade e distribuidora seguem na mensagem de orçamento para validar o cenário com dados locais.
+
+Edite o ano-base, as premissas padrão e o fator ambiental em `src/projection.ts`. Para habilitar a projeção de CO₂, cadastre um fator documentado em kg por kWh e a URL da fonte. A textura `public/images/celulas.webp` deriva da imagem demonstrativa do módulo e reveste a placa animada na abertura.
 
 Copie `.env.example` para `.env.local` ou configure as seguintes variáveis no serviço de deploy:
 
