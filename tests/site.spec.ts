@@ -111,8 +111,8 @@ test('apagão cobre a interface, se inverte com a rolagem e pode ser pulado', as
   async function scrollToProgress(progress: number, track = true) {
     await page.locator('#apagao').evaluate((range,amount) => {
       const bounds = range.getBoundingClientRect()
-      const start = bounds.top + scrollY - innerHeight*.66
-      const end = bounds.bottom + scrollY - innerHeight*.18
+      const start = bounds.top + scrollY - innerHeight*.82
+      const end = bounds.bottom + scrollY + innerHeight*.16
       window.scrollTo({ top:start+(end-start)*amount, behavior:'instant' })
     },progress)
     if (track) await expect.poll(async () => Number(await overlay.getAttribute('data-progress'))).toBeCloseTo(progress,1)
@@ -124,7 +124,7 @@ test('apagão cobre a interface, se inverte com a rolagem e pode ser pulado', as
   expect(await page.evaluate(() => Boolean(document.elementFromPoint(25,25)?.closest('.site-header')))).toBe(true)
   await expect(page.locator('.outage-darkness')).toHaveCSS('opacity','1')
   await expect(page.locator('.outage-scatter')).toHaveCSS('opacity','0')
-  await scrollToProgress(.65)
+  await scrollToProgress(.67)
   await expect(page.locator('.outage-scatter')).toHaveCSS('opacity','1')
   await expect(page.locator('.outage-story-main')).toHaveCSS('opacity','1')
   await scrollToProgress(.9)

@@ -98,12 +98,12 @@ export function GlobalOutage({ range }: { range: RefObject<HTMLDivElement | null
         const line = output.current
         line?.setAttribute('d','M '+sourceX+' '+sourceY+' V '+joinY+' H '+lightX+' V '+lampInput)
         if (line && pulse.current) {
-          const restoringPulse = progress > .75 && progress < .82
-          const travel = restoringPulse ? (progress-.75)/.07 : arrival
+          const restoringPulse = progress > .75 && progress < .86
+          const travel = restoringPulse ? (progress-.75)/.11 : arrival
           const position = line.getPointAtLength(line.getTotalLength()*travel)
           pulse.current.setAttribute('cx',String(position.x))
           pulse.current.setAttribute('cy',String(position.y))
-          pulse.current.setAttribute('opacity',String((restoringPulse || progress > .45 && progress < .55) ? Math.sin(travel*Math.PI)*.95 : 0))
+          pulse.current.setAttribute('opacity',String((restoringPulse || progress > .45 && progress < .58) ? Math.sin(travel*Math.PI)*.95 : 0))
         }
         edge.current?.setAttribute('stroke-dashoffset',String(1-recovery))
         edge.current?.setAttribute('opacity',String(edgeLight*.82))
@@ -127,7 +127,7 @@ export function GlobalOutage({ range }: { range: RefObject<HTMLDivElement | null
       updateLayout()
       const tween = gsap.to(state,{
         progress:1,ease:'none',onUpdate:draw,
-        scrollTrigger:{ trigger:area,start:'top 66%',end:'bottom 18%',scrub:true,onEnter:loadModels,onEnterBack:loadModels },
+        scrollTrigger:{ trigger:area,start:'top 82%',end:'bottom -16%',scrub:.7,onEnter:loadModels,onEnterBack:loadModels },
       })
       const observe = new ResizeObserver(() => {
         cancelAnimationFrame(setupFrame)
