@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { Menu, MessageCircle, X, Zap } from 'lucide-react'
 import { company, nav } from './data.ts'
 import { type Lead, httpsUrl } from './leads.ts'
@@ -8,6 +8,7 @@ import { Contact, directContact } from './components/Forms.tsx'
 import { Simulator } from './components/Simulator.tsx'
 import type { Projection } from './projection.ts'
 
+const GlobalOutage = lazy(() => import('./components/GlobalOutage.tsx').then(module => ({ default: module.GlobalOutage })))
 const SmartHouse = lazy(() => import('./components/Experience.tsx').then(module => ({ default: module.SmartHouse })))
 const SolarCycle = lazy(() => import('./components/Experience.tsx').then(module => ({ default: module.SolarCycle })))
 const PhotovoltaicSystem = lazy(() => import('./components/Experience.tsx').then(module => ({ default: module.PhotovoltaicSystem })))
@@ -65,6 +66,7 @@ function Footer() {
 const initialLead: Lead = { name:'', phone:'', email:'', city:'', type:'', message:'' }
 
 export function App() {
+  const outageRange = useRef<HTMLDivElement>(null)
   const [benefit,setBenefit] = useState('economia')
   const [contact,setContact] = useState<Lead>(initialLead)
   const [projection, setProjection] = useState<Projection | null>(null)
@@ -163,7 +165,10 @@ export function App() {
       <Suspense><SmartHouse /></Suspense>
       <HowItWorks />
       <Simulator onQuote={updateContact} onProjection={setProjection} />
-      <Suspense><SolarCycle result={projection} /><PhotovoltaicSystem /><Installation /><SolarCity /></Suspense>
+      <div ref={outageRange} id="apagao">
+        <Suspense><SolarCycle result={projection} /></Suspense>
+      </div>
+      <Suspense><PhotovoltaicSystem /><Installation /><SolarCity /></Suspense>
       <Services onQuote={quote} />
       <Suspense><BeforeAfter result={projection} /><EnvironmentalImpact result={projection} /></Suspense>
       <Projects onQuote={quote} />
@@ -173,6 +178,7 @@ export function App() {
       <Contact values={contact} onChange={updateContact} />
     </main>
     <Footer />
+    <Suspense><GlobalOutage range={outageRange} /></Suspense>
     <a className="float-contact" href={directContact ?? '#contato'} target={directContact ? '_blank' : undefined} rel={directContact ? 'noopener noreferrer' : undefined} aria-label={directContact ? 'Abrir atendimento no WhatsApp' : 'Ir para o formulário de contato'}><MessageCircle size={23} aria-hidden="true" /></a>
   </>
 }
