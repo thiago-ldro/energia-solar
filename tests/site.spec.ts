@@ -71,10 +71,11 @@ test('simulação imediata reage à conta e preserva informações do orçamento
   await expect(lead.getByLabel('Mensagem')).toHaveValue(/500,00/)
   await lead.getByLabel('Nome').fill('Ana Lima')
   await lead.getByLabel('Telefone / WhatsApp').fill('(85) 98888-0101')
-  await lead.getByLabel('E-mail').fill('ana@example.test')
+  await expect(lead.getByLabel('E-mail (opcional)')).not.toHaveAttribute('required')
   await lead.getByRole('button',{name:'Revisar solicitação'}).click()
   await expect(lead.getByRole('heading',{name:'Prévia do orçamento'})).toBeFocused()
   await expect(lead.locator('pre')).toContainText('📍 Cidade: Fortaleza / CE')
+  await expect(lead.locator('pre')).not.toContainText('✉️ E-mail:')
   await expect(lead.getByRole('link',{name:'Abrir WhatsApp'})).toHaveCount(0)
 })
 

@@ -75,7 +75,7 @@ export function Contact({ values, onChange }: { values: Lead; onChange: (patch: 
   const fields = [
     { key:'name', label:'Nome', type:'text', autoComplete:'name', maxLength:100 },
     { key:'phone', label:'Telefone / WhatsApp', type:'tel', autoComplete:'tel', maxLength:26 },
-    { key:'email', label:'E-mail', type:'email', autoComplete:'email', maxLength:130 },
+    { key:'email', label:'E-mail (opcional)', type:'email', autoComplete:'email', maxLength:130 },
     { key:'city', label:'Cidade', type:'text', autoComplete:'address-level2', maxLength:100 },
   ] as const
 
@@ -100,7 +100,7 @@ export function Contact({ values, onChange }: { values: Lead; onChange: (patch: 
           <legend className="sr-only">Dados do projeto</legend>
           <div className="form-grid">
             {fields.map(({ key,label,type,autoComplete,maxLength }) => <Field id={'lead-' + key} label={label} error={errors[key]} key={key}>
-              <input {...fieldProps('lead',key,errors[key])} type={type} autoComplete={autoComplete} maxLength={maxLength} value={values[key]} onChange={event => onChange({ [key]: event.target.value })} />
+              <input {...fieldProps('lead',key,errors[key])} required={key !== 'email'} type={type} autoComplete={autoComplete} maxLength={maxLength} value={values[key]} onChange={event => onChange({ [key]: event.target.value })} />
             </Field>)}
             <Field id="lead-type" label="Tipo de projeto" error={errors.type} wide><select {...fieldProps('lead','type',errors.type)} value={values.type} onChange={event => onChange({ type: event.target.value })}>
               <option value="">Selecione</option>{leadTypes.map(type => <option key={type}>{type}</option>)}
