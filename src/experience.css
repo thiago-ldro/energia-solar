@@ -13,13 +13,75 @@
 .site-header.is-scrolled { background:#080f1af5; }
 .header-inner { min-height:70px; }
 .button { border-radius:8px; }
-.button-sun { position:relative; isolation:isolate; background:linear-gradient(110deg,#ffe078,#ffc839); border-color:#ffe17d; }
-.button-sun::before { content:''; position:absolute; pointer-events:none; inset:-1px; border:1px solid #fffef0; border-radius:inherit; opacity:.85; mask-image:linear-gradient(100deg,transparent 30%,black 50%,transparent 70%); mask-size:400% 100%; }
+.button-sun { background:linear-gradient(110deg,#ffe078,#ffc839); border-color:#ffe17d; }
 .button-sun:hover,.button-sun:focus-visible { background:#ffe17a; box-shadow:0 0 28px #ffd43e66; }
 .button:active,.float-contact:active { scale:.97; }
 .button-sun,.float-contact { translate:var(--magnet-x,0) var(--magnet-y,0); }
 .button-ghost { background:#102031cc; border-color:#9bc0df55; }
 .button-ghost:hover { background:#192d40; }
+@property --electric-angle {
+  syntax:"<angle>";
+  inherits:false;
+  initial-value:32deg;
+}
+.button,.hero-wa { position:relative; }
+.hero-wa { border-radius:7px; }
+:is(.button,.float-contact,.hero-wa) {
+  --electric-core:#c5f5ff;
+  --electric-halo:#41adff;
+  --electric-glow:#419fff58;
+  isolation:isolate;
+}
+:is(.button-sun,.float-contact) {
+  --electric-core:#fffde3;
+  --electric-halo:#ffab35;
+  --electric-glow:#ffcb4f88;
+}
+:is(.button,.float-contact,.hero-wa)::before,
+:is(.button,.float-contact,.hero-wa)::after {
+  content:'';
+  position:absolute;
+  pointer-events:none;
+  opacity:0;
+  transition:opacity .2s ease;
+}
+:is(.button,.float-contact,.hero-wa)::before {
+  inset:-3px;
+  border-radius:inherit;
+  padding:2px;
+  background:conic-gradient(from var(--electric-angle,32deg),transparent 0 8%,var(--electric-halo) 13%,var(--electric-core) 18%,transparent 24% 55%,var(--electric-halo) 61%,var(--electric-core) 65%,transparent 72% 100%);
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  mask-composite:exclude;
+}
+:is(.button,.float-contact,.hero-wa)::after {
+  inset:-8px;
+  background:
+    radial-gradient(circle at 15% 10%,var(--electric-core) 0 1px,transparent 2px),
+    radial-gradient(circle at 78% 1%,var(--electric-halo) 0 1px,transparent 2px),
+    radial-gradient(circle at 92% 86%,var(--electric-core) 0 1px,transparent 2px),
+    radial-gradient(circle at 23% 99%,var(--electric-halo) 0 1px,transparent 2px);
+  filter:drop-shadow(0 0 3px var(--electric-halo));
+}
+:is(.button-sun,.button-ghost,.float-contact):not(:disabled)::before { opacity:.76; }
+:is(.button,.float-contact,.hero-wa):not(:disabled):is(:hover,:focus-visible,:active,[data-electric-pulse])::before { opacity:1; }
+:is(.button,.float-contact,.hero-wa):not(:disabled):is(:hover,:focus-visible,[data-electric-pulse])::after { opacity:.9; }
+:is(.button,.float-contact,.hero-wa):not(:disabled):is(:hover,:focus-visible) {
+  box-shadow:0 0 0 2px var(--electric-glow),0 0 21px var(--electric-glow);
+}
+@media (prefers-reduced-motion:no-preference) {
+  :is(.button-sun,.button-ghost,.float-contact):not(:disabled)::before,
+  :is(.button,.hero-wa):not(:disabled):is(:hover,:focus-visible)::before { animation:electric-orbit 2.7s linear infinite; }
+  :is(.button,.float-contact,.hero-wa)[data-electric-pulse]::after { animation:electric-sparks .42s ease-out both; }
+  @keyframes electric-orbit { to { --electric-angle:392deg; } }
+  @keyframes electric-sparks {
+    from { opacity:1; transform:scale(.96); }
+    to { opacity:0; transform:scale(1.13,1.21); }
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  :is(.button,.float-contact,.hero-wa)::after { display:none; }
+  :is(.button,.float-contact):active { scale:1; }
+}
 .solar-page { isolation:isolate; }
 .hero { background:radial-gradient(ellipse at 67% 32%,#162942 0%,transparent 53%),radial-gradient(ellipse at 86% 79%,#091d36,transparent 56%),#080f1a; padding-top:70px; min-height:min(840px,100svh); }
 .hero::before { background-size:54px 54px; background-image:linear-gradient(90deg,#7dccff27 1px,transparent 1px),linear-gradient(#7dccff25 1px,transparent 1px); inset:10% -7% -12% 35%; transform:perspective(760px) rotateX(58deg) rotateZ(-15deg); mask-image:radial-gradient(ellipse,#000 0%,transparent 70%); }
@@ -266,7 +328,6 @@ input[type=range],input[type=checkbox] { accent-color:var(--solar); cursor:point
   .hero .hero-node { animation:node-signal .53s ease-out calc(.22s + var(--wire-delay,0s)) both; }
   @keyframes node-signal { 0% { border-color:#79a4c157; } 55% { border-color:#ffd36fae; box-shadow:0 0 16px #ffcd4b36; } }
   .energy-board.entered .board-feed { animation:down-feed .7s ease-out both; }
-  .hero .button-sun::before,.header-quote::before,.sim-output .button-sun::before,.final-call .button-sun::before { animation:border-energy 3.8s linear infinite; }
   .experience .entered { animation:reveal-beam .68s cubic-bezier(.2,.78,.33,1) both; }
   .saving-meter::after { animation:coin-enter .5s ease-out both; }
   @keyframes panel-flight {

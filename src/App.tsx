@@ -104,10 +104,34 @@ export function App() {
       button.style.removeProperty('--magnet-x')
       button.style.removeProperty('--magnet-y')
     }
+    const discharges = new Map<HTMLElement, Animation>()
+    function discharge(event: MouseEvent) {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+      const button = (event.target as Element).closest<HTMLElement>('.button, .float-contact, .hero-wa')
+      if (!button || button.matches(':disabled, [aria-disabled="true"]')) return
+      discharges.get(button)?.cancel()
+      button.setAttribute('data-electric-pulse','')
+      const animation = button.animate([
+        { boxShadow: '0 0 0 2px var(--electric-core), 0 0 26px var(--electric-glow)' },
+        { boxShadow: '0 0 0 7px transparent, 0 0 30px transparent' },
+      ], { duration: 420, easing: 'ease-out' })
+      discharges.set(button, animation)
+      animation.onfinish = () => {
+        discharges.delete(button)
+        button.removeAttribute('data-electric-pulse')
+      }
+    }
+    document.addEventListener('click',discharge)
     document.addEventListener('pointermove',magnet)
     document.addEventListener('pointerout',resetMagnet)
     const unbind = () => {
       loaderActive = false
+      document.removeEventListener('click',discharge)
+      discharges.forEach((animation,button) => {
+        animation.cancel()
+        button.removeAttribute('data-electric-pulse')
+      })
+      discharges.clear()
       document.removeEventListener('pointermove',magnet)
       document.removeEventListener('pointerout',resetMagnet)
     }
