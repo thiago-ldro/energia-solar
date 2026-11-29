@@ -12,6 +12,14 @@ export const company: {
   linkedin?: string
 } = { name: 'Hélio Solar', demo: true }
 
+export const rooftopPhoto = {
+  image: '/images/telhado-fotovoltaico.webp',
+  mobile: '/images/telhado-fotovoltaico-mobile.webp',
+  alt: 'Painéis fotovoltaicos instalados sobre telhas cerâmicas em um bairro residencial',
+  source: 'https://commons.wikimedia.org/wiki/File:Rooftop_solar_photovoltaic_installation.jpg',
+  license: 'https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br',
+}
+
 export const nav = [
   ['inicio', 'Início'], ['sobre', 'Sobre'], ['beneficios', 'Benefícios'], ['servicos', 'Serviços'],
   ['projetos', 'Projetos'], ['simulacao', 'Simulação'], ['contato', 'Contato'],
@@ -40,10 +48,10 @@ export const propertyTypes = ['Residencial', 'Comercial', 'Rural', 'Industrial']
 export const leadTypes = [...propertyTypes, 'Instalação fotovoltaica', 'Manutenção e suporte', 'Consultoria e dimensionamento', 'Ainda não sei'] as const
 
 export const services = [
-  { icon: House, title: 'Solar residencial', description: 'Projeto pensado para sua rotina, seu telhado e o consumo da sua casa.', type: 'Residencial', image: '/images/residencial.webp' },
-  { icon: Factory, title: 'Solar comercial', description: 'Geração dimensionada para o consumo e os horários de operação da empresa.', type: 'Comercial', image: '/images/comercial.webp' },
+  { icon: House, title: 'Solar residencial', description: 'Projeto pensado para sua rotina, seu telhado e o consumo da sua casa.', type: 'Residencial', image: '/images/referencia-casa.webp' },
+  { icon: Factory, title: 'Solar comercial', description: 'Geração dimensionada para o consumo e os horários de operação da empresa.', type: 'Comercial', image: '/images/referencia-empresa.webp' },
   { icon: Factory, title: 'Solar industrial', description: 'Análise do perfil de carga, da demanda contratada e das condições de conexão da unidade.', type: 'Industrial' },
-  { icon: Sprout, title: 'Solar rural', description: 'Soluções para propriedades e operações no campo, com estudo de área e rede local.', type: 'Rural', image: '/images/rural.webp' },
+  { icon: Sprout, title: 'Solar rural', description: 'Soluções para propriedades e operações no campo, com estudo de área e rede local.', type: 'Rural', image: '/images/referencia-campo.webp' },
   { icon: PanelsTopLeft, title: 'Instalação fotovoltaica', description: 'Montagem, proteções elétricas, testes e orientação para o início da operação.', type: 'Instalação fotovoltaica' },
   { icon: Wrench, title: 'Manutenção e suporte', description: 'Inspeção do sistema, avaliação de desempenho e suporte técnico.', type: 'Manutenção e suporte' },
   { icon: ClipboardList, title: 'Consultoria e dimensionamento', description: 'Análise do consumo e do local para escolher a potência e os equipamentos adequados.', type: 'Consultoria e dimensionamento' },
@@ -57,12 +65,16 @@ type Project = {
   description: string
   location?: string
   illustrative?: boolean
+  credit?: { author: string; source: string; license: string; terms: string }
 }
 
 export const projects: Project[] = [
-  { type: 'Residencial', title: 'Geração no telhado de casa', image: '/images/residencial.webp', alt: 'Módulos fotovoltaicos sobre o telhado de uma residência', description: 'Módulos posicionados em uma cobertura com boa exposição ao sol.', illustrative: true },
-  { type: 'Comercial', title: 'Coberturas que geram energia', image: '/images/comercial.webp', alt: 'Fileiras de módulos sobre a cobertura de um galpão comercial', description: 'Área de cobertura aproveitada para geração durante o expediente.', illustrative: true },
-  { type: 'Rural', title: 'Geração em área aberta', image: '/images/rural.webp', alt: 'Painéis fotovoltaicos instalados no solo de uma propriedade rural', description: 'Fileiras de módulos em terreno aberto, com acesso para manutenção.', illustrative: true },
+  { type: 'Residencial', title: 'Geração no telhado de casa', image: '/images/referencia-casa.webp', alt: 'Módulos fotovoltaicos sobre o telhado de uma residência', description: 'Vista aérea de uma instalação residencial. A posição dos módulos depende do espaço e da exposição ao sol.', illustrative: true,
+    credit: { author: 'Ellen Whisk', source: 'https://commons.wikimedia.org/wiki/File:Rooftop-solar-Polaron-solar.jpg', license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0/' } },
+  { type: 'Comercial', title: 'Coberturas que geram energia', image: '/images/referencia-empresa.webp', alt: 'Fileiras de módulos sobre a cobertura de um galpão comercial', description: 'Telhados comerciais podem aproveitar a área disponível para gerar eletricidade no horário de maior uso.', illustrative: true,
+    credit: { author: 'Pete Cruse', source: 'https://commons.wikimedia.org/wiki/File:Commercial_buildings_with_solar_panels_on_the_roof_-_geograph.org.uk_-_8031930.jpg', license: 'CC BY-SA 2.0', terms: 'https://creativecommons.org/licenses/by-sa/2.0/' } },
+  { type: 'Rural', title: 'Geração em área aberta', image: '/images/referencia-campo.webp', alt: 'Painéis fotovoltaicos instalados no solo de uma propriedade rural', description: 'Módulos sobre estrutura de solo em uma propriedade rural. O projeto precisa prever acesso para manutenção.', illustrative: true,
+    credit: { author: 'Agne27', source: 'https://commons.wikimedia.org/wiki/File:Close_up_of_solar_panels_in_the_vineyard.jpg', license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0/' } },
 ]
 
 export const trust = [

@@ -133,7 +133,7 @@ export function Simulator({ onQuote, onProjection }: { onQuote: (values: Partial
 
   return <section className="section simulator" id="simulacao" aria-labelledby="sim-title">
     <div className="wrap">
-      <div className="section-heading" data-reveal><div><p className="kicker"><span /> Simulador de economia</p><h2 id="sim-title">Quanto custa <em>continuar sem solar?</em></h2></div><p>Informe sua conta de luz e compare os gastos ao longo do tempo. A simulação é gratuita e dispensa cadastro.</p></div>
+      <div className="section-heading" data-reveal><h2 id="sim-title">Quanto sua conta de luz <em>pode baixar?</em></h2><p>Informe o valor médio da conta e compare estimativas de gasto com e sem energia solar. A simulação dispensa cadastro.</p></div>
       <div className="simulator-grid">
         <form className="sim-form solar-form" aria-label="Simular economia" onSubmit={event => event.preventDefault()}>
           <h3><Calculator size={21} aria-hidden="true" /> Seu consumo</h3>

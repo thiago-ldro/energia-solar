@@ -30,7 +30,7 @@ Para os testes de interface, use `npx playwright install chromium`, gere a build
 
 O simulador calcula o cenário imediatamente, sem cadastro. Compara tarifas constantes, autoconsumo, compensação com Fio B, encargos fixos e disponibilidade, dimensionamento preliminar, degradação e manutenção. O gráfico inclui a instalação e o custo anual de manutenção. Cidade e distribuidora seguem na mensagem de orçamento para validar o cenário com dados locais.
 
-Edite o ano-base, as premissas padrão e o fator ambiental em `src/projection.ts`. Para habilitar a projeção de CO₂, cadastre um fator documentado em kg por kWh e a URL da fonte. A textura `public/images/celulas.webp` deriva da imagem demonstrativa do módulo e reveste a placa animada na abertura.
+Edite o ano-base, as premissas padrão e o fator ambiental em `src/projection.ts`. Para habilitar a projeção de CO₂, cadastre um fator documentado em kg por kWh e a URL da fonte. As fotografias da abertura, do circuito de vantagens e da galeria são referências externas. As atribuições e licenças Creative Commons aparecem junto à foto da abertura, no circuito e no detalhe de cada instalação. Os arquivos de referência foram redimensionados e convertidos para WebP.
 
 Copie `.env.example` para `.env.local` ou configure as seguintes variáveis no serviço de deploy:
 

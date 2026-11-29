@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useState } from 'react'
 import { Menu, MessageCircle, X, Zap } from 'lucide-react'
 import { company, nav } from './data.ts'
 import { type Lead, httpsUrl } from './leads.ts'
-import { EnergyChapter, HowItWorks } from './components/Energy.tsx'
+import { Benefits, Hero, HowItWorks } from './components/Energy.tsx'
 import { About, FinalCall, Projects, Services, Trust } from './components/Institution.tsx'
 import { Contact, directContact } from './components/Forms.tsx'
 import { Simulator } from './components/Simulator.tsx'
@@ -72,23 +72,6 @@ export function App() {
   const quote = (type: string) => updateContact({ type })
 
   useEffect(() => {
-    const loader = document.getElementById('solar-loader')
-    let loaderActive = true
-    if (loader) {
-      loader.setAttribute('aria-valuenow','75')
-      loader.querySelector('output')!.textContent = '75%'
-      const texture = document.querySelector<HTMLImageElement>('.cell-texture')
-      const finish = () => {
-        if (!loaderActive) return
-        loader.classList.add('loaded')
-        loader.setAttribute('aria-valuenow','100')
-        loader.querySelector('output')!.textContent = '100%'
-        loader.addEventListener('animationend', () => loader.remove(), { once: true })
-        if (matchMedia('(prefers-reduced-motion: reduce)').matches) loader.remove()
-      }
-      if (texture) void texture.decode().then(finish,finish)
-      else finish()
-    }
     const main = document.getElementById('conteudo')
     function magnet(event: PointerEvent) {
       if (event.pointerType !== 'mouse' || matchMedia('(prefers-reduced-motion: reduce)').matches) return
@@ -125,7 +108,6 @@ export function App() {
     document.addEventListener('pointermove',magnet)
     document.addEventListener('pointerout',resetMagnet)
     const unbind = () => {
-      loaderActive = false
       document.removeEventListener('click',discharge)
       discharges.forEach((animation,button) => {
         animation.cancel()
@@ -159,7 +141,8 @@ export function App() {
     <a href="#conteudo" className="skip-link">Pular para o conteúdo</a>
     <Header />
     <main id="conteudo" className="solar-page">
-      <EnergyChapter selected={benefit} onSelect={setBenefit} whatsapp={directContact} />
+      <Hero onBenefit={setBenefit} whatsapp={directContact} />
+      <Benefits selected={benefit} onSelect={setBenefit} />
       <Suspense><SmartHouse /></Suspense>
       <HowItWorks />
       <Simulator onQuote={updateContact} onProjection={setProjection} />
