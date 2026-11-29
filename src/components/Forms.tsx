@@ -4,7 +4,7 @@ import { company, leadTypes } from '../data.ts'
 import { httpsUrl, leadText, validPhone, validateLead, whatsappUrl, type Lead } from '../leads.ts'
 
 const whatsappNumber = import.meta.env.VITE_WHATSAPP
-export const directContact = whatsappUrl(whatsappNumber, 'Olá! Quero conversar sobre um projeto de energia solar.')
+export const directContact = whatsappUrl(whatsappNumber, '☀️ Olá! Quero conversar sobre um projeto de energia solar. Posso tirar algumas dúvidas? 💡')
 const endpoint = httpsUrl(import.meta.env.VITE_LEAD_ENDPOINT)
 
 function Field({ id, label, error, children, wide }: { id: string; label: string; error?: string; children: ReactNode; wide?: boolean }) {

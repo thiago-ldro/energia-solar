@@ -53,15 +53,17 @@ export function validateLead(values: Lead) {
 export function leadText(values: Lead) {
   const line = (value: string) => value.trim().replace(/\s+/g, ' ')
   return [
-    'Olá, equipe da ' + company.name + '! Gostaria de solicitar um orçamento de energia solar.',
+    '☀️ Olá, equipe da ' + company.name + '! Gostaria de solicitar um orçamento de energia solar.',
     '',
+    '📋 Dados para orçamento',
     '👤 Nome: ' + line(values.name),
     '📱 WhatsApp: ' + line(values.phone),
     '✉️ E-mail: ' + line(values.email),
     '📍 Cidade: ' + line(values.city),
-    '☀️ Projeto: ' + values.type,
+    '🔋 Tipo de projeto: ' + values.type,
     '',
-    'Mensagem: ' + values.message.trim(),
+    '💬 Sobre meu projeto',
+    values.message.trim(),
   ].join('\n')
 }
 

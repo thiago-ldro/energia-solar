@@ -112,17 +112,21 @@ export function Simulator({ onQuote, onProjection }: { onQuote: (values: Partial
   }), [cents, consumption, installation, phase, premises])
   useEffect(() => onProjection(result), [onProjection, result])
   const message = result && cents !== null ? [
-    'Olá! Quero avaliar meu cenário de energia solar com a equipe da ' + company.name + '.',
-    'Conta atual: ' + currency(cents),
-    'Consumo mensal: ' + format(result.consumption) + ' kWh' + (consumption ? '' : ' (inferido)'),
-    'Local: ' + ([city.trim(), state].filter(Boolean).join(' / ') || 'a informar'),
-    'Distribuidora: ' + (distributor.trim() || 'a informar'),
-    'Imóvel: ' + (type || 'a informar'),
-    'Instalação: ' + currency(result.installation) + (installation ? ' (informada)' : ' (estimada)'),
-    'Conta estimada: ' + currency(result.remaining),
-    'Economia estimada: ' + currency(result.monthly) + '/mês | ' + currency(result.annual) + '/ano inicial',
-    'Economia líquida: ' + horizons.map(year => year + ' anos ' + currency(result.points[year].net)).join(' | '),
-    'Retorno: ' + (result.payback === null ? 'fora do horizonte de 25 anos' : format(result.payback) + ' anos'),
+    '☀️ Olá! Quero avaliar meu cenário de energia solar com a equipe da ' + company.name + '.',
+    '',
+    '📋 Dados do imóvel e consumo',
+    '💡 Conta atual: ' + currency(cents),
+    '⚡️ Consumo mensal: ' + format(result.consumption) + ' kWh' + (consumption ? '' : ' (inferido)'),
+    '📍 Local: ' + ([city.trim(), state].filter(Boolean).join(' / ') || 'a informar'),
+    '🔌 Distribuidora: ' + (distributor.trim() || 'a informar'),
+    '🏠 Imóvel: ' + (type || 'a informar'),
+    '🔋 Instalação: ' + currency(result.installation) + (installation ? ' (informada)' : ' (estimada)'),
+    '',
+    '☀️ Resultado da simulação',
+    '💡 Conta estimada: ' + currency(result.remaining),
+    '💰 Economia estimada: ' + currency(result.monthly) + '/mês | ' + currency(result.annual) + '/ano inicial',
+    '📈 Economia líquida: ' + horizons.map(year => year + ' anos ' + currency(result.points[year].net)).join(' | '),
+    '⏱️ Retorno: ' + (result.payback === null ? 'fora do horizonte de 25 anos' : format(result.payback) + ' anos'),
   ].join('\n') : ''
   const whatsapp = message ? whatsappUrl(whatsappNumber, message) : null
   const apply = () => onQuote({ city: [city.trim(), state].filter(Boolean).join(' / '), ...(type ? { type } : {}), message })

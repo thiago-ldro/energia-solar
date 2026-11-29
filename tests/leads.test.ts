@@ -36,6 +36,8 @@ test('codifica a mensagem do WhatsApp e exige um destino HTTPS para a API', () =
   assert.equal(url.href.split('?')[0], 'https://wa.me/5585988880101')
   assert.equal(url.searchParams.get('text'),message)
   assert.match(message,/📍 Cidade: Fortaleza/)
+  assert.match(message,/🔋 Tipo de projeto: /)
+  assert.match(message,/💬 Sobre meu projeto\n/)
   assert.equal(whatsappUrl(''),null)
   assert.equal(httpsUrl('javascript:alert(1)'),undefined)
   assert.equal(httpsUrl('https://provider.example.test/orcamento'),'https://provider.example.test/orcamento')
