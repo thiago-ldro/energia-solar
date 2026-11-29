@@ -23,9 +23,9 @@ export const benefits = [
   { id: 'imovel', icon: Building2, title: 'Valorização do imóvel', description: 'A geração própria pode ser um diferencial em imóveis com projeto bem documentado.' },
   { id: 'retorno', icon: ChartNoAxesCombined, title: 'Retorno sobre o investimento', description: 'Compare o investimento com a economia projetada para avaliar a proposta no longo prazo.' },
   { id: 'manutencao', icon: Wrench, title: 'Baixa manutenção', description: 'Com inspeção e limpeza conforme o local, a rotina de manutenção tende a ser simples.' },
-  { id: 'instalacao', icon: ShieldCheck, title: 'Instalação rápida e segura', description: 'Cada cronograma considera o acesso ao telhado, as proteções elétricas e as etapas da distribuidora.' },
-  { id: 'independencia', icon: BatteryCharging, title: 'Maior independência energética', description: 'A geração própria reduz a dependência da rede durante o dia. Autonomia durante apagões exige uma solução específica.' },
-  { id: 'tecnologia', icon: Zap, title: 'Tecnologia moderna e eficiente', description: 'Módulos, inversores e monitoramento são dimensionados para o local e o perfil de consumo.' },
+  { id: 'tarifas', icon: ShieldCheck, title: 'Proteção parcial contra reajustes', description: 'A geração própria reduz a parcela de energia comprada da rede. Tarifas e cobranças remanescentes continuam sujeitas a reajustes.' },
+  { id: 'independencia', icon: BatteryCharging, title: 'Maior autonomia energética', description: 'A geração própria reduz a dependência da rede durante o dia. Autonomia durante apagões exige uma solução específica.' },
+  { id: 'tecnologia', icon: Zap, title: 'Tecnologia de alta eficiência', description: 'Módulos, inversores e monitoramento são dimensionados para o local e o perfil de consumo.' },
 ]
 
 export const flow = [
@@ -36,12 +36,13 @@ export const flow = [
   { icon: CircleCheck, title: 'Excedentes viram créditos', description: 'Quando aplicável, a energia injetada pode ser compensada conforme as regras da distribuidora.' },
 ]
 
-export const propertyTypes = ['Residencial', 'Comercial', 'Rural'] as const
+export const propertyTypes = ['Residencial', 'Comercial', 'Rural', 'Industrial'] as const
 export const leadTypes = [...propertyTypes, 'Instalação fotovoltaica', 'Manutenção e suporte', 'Consultoria e dimensionamento', 'Ainda não sei'] as const
 
 export const services = [
   { icon: House, title: 'Solar residencial', description: 'Projeto pensado para sua rotina, seu telhado e o consumo da sua casa.', type: 'Residencial', image: '/images/residencial.webp' },
   { icon: Factory, title: 'Solar comercial', description: 'Geração dimensionada para o consumo e os horários de operação da empresa.', type: 'Comercial', image: '/images/comercial.webp' },
+  { icon: Factory, title: 'Solar industrial', description: 'Análise do perfil de carga, da demanda contratada e das condições de conexão da unidade.', type: 'Industrial' },
   { icon: Sprout, title: 'Solar rural', description: 'Soluções para propriedades e operações no campo, com estudo de área e rede local.', type: 'Rural', image: '/images/rural.webp' },
   { icon: PanelsTopLeft, title: 'Instalação fotovoltaica', description: 'Montagem, proteções elétricas, testes e orientação para o início da operação.', type: 'Instalação fotovoltaica' },
   { icon: Wrench, title: 'Manutenção e suporte', description: 'Inspeção do sistema, avaliação de desempenho e suporte técnico.', type: 'Manutenção e suporte' },

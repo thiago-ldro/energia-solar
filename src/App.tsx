@@ -1,10 +1,20 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { Menu, MessageCircle, X, Zap } from 'lucide-react'
 import { company, nav } from './data.ts'
 import { type Lead, httpsUrl } from './leads.ts'
-import { Benefits, Hero, HowItWorks } from './components/Energy.tsx'
+import { EnergyChapter, HowItWorks } from './components/Energy.tsx'
 import { About, FinalCall, Projects, Services, Trust } from './components/Institution.tsx'
-import { Contact, directContact, Simulator } from './components/Forms.tsx'
+import { Contact, directContact } from './components/Forms.tsx'
+import { Simulator } from './components/Simulator.tsx'
+import type { Projection } from './projection.ts'
+
+const SmartHouse = lazy(() => import('./components/Experience.tsx').then(module => ({ default: module.SmartHouse })))
+const SolarCycle = lazy(() => import('./components/Experience.tsx').then(module => ({ default: module.SolarCycle })))
+const PhotovoltaicSystem = lazy(() => import('./components/Experience.tsx').then(module => ({ default: module.PhotovoltaicSystem })))
+const Installation = lazy(() => import('./components/Experience.tsx').then(module => ({ default: module.Installation })))
+const SolarCity = lazy(() => import('./components/Experience.tsx').then(module => ({ default: module.SolarCity })))
+const BeforeAfter = lazy(() => import('./components/Experience.tsx').then(module => ({ default: module.BeforeAfter })))
+const EnvironmentalImpact = lazy(() => import('./components/Experience.tsx').then(module => ({ default: module.EnvironmentalImpact })))
 
 function Brand() {
   return <a className="brand" href="#inicio" aria-label={company.name + ', início'}><img src="/marca.svg" alt="" width="39" height="39" /><span>{company.name}</span></a>
@@ -57,11 +67,51 @@ const initialLead: Lead = { name:'', phone:'', email:'', city:'', type:'', messa
 export function App() {
   const [benefit,setBenefit] = useState('economia')
   const [contact,setContact] = useState<Lead>(initialLead)
+  const [projection, setProjection] = useState<Projection | null>(null)
   const updateContact = (patch: Partial<Lead>) => setContact(current => ({ ...current, ...patch }))
   const quote = (type: string) => updateContact({ type })
 
   useEffect(() => {
-    if (!('IntersectionObserver' in window)) return
+    const loader = document.getElementById('solar-loader')
+    let loaderActive = true
+    if (loader) {
+      loader.setAttribute('aria-valuenow','75')
+      loader.querySelector('output')!.textContent = '75%'
+      const texture = document.querySelector<HTMLImageElement>('.cell-texture')
+      const finish = () => {
+        if (!loaderActive) return
+        loader.classList.add('loaded')
+        loader.setAttribute('aria-valuenow','100')
+        loader.querySelector('output')!.textContent = '100%'
+        loader.addEventListener('animationend', () => loader.remove(), { once: true })
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) loader.remove()
+      }
+      if (texture) void texture.decode().then(finish,finish)
+      else finish()
+    }
+    const main = document.getElementById('conteudo')
+    function magnet(event: PointerEvent) {
+      if (event.pointerType !== 'mouse' || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+      const button = (event.target as Element).closest<HTMLElement>('.button-sun, .float-contact')
+      if (!button) return
+      const box = button.getBoundingClientRect()
+      button.style.setProperty('--magnet-x', (event.clientX-box.left-box.width/2)*.04+'px')
+      button.style.setProperty('--magnet-y', (event.clientY-box.top-box.height/2)*.11+'px')
+    }
+    function resetMagnet(event: PointerEvent) {
+      const button = (event.target as Element).closest<HTMLElement>('.button-sun, .float-contact')
+      if (!button || event.relatedTarget instanceof Node && button.contains(event.relatedTarget)) return
+      button.style.removeProperty('--magnet-x')
+      button.style.removeProperty('--magnet-y')
+    }
+    document.addEventListener('pointermove',magnet)
+    document.addEventListener('pointerout',resetMagnet)
+    const unbind = () => {
+      loaderActive = false
+      document.removeEventListener('pointermove',magnet)
+      document.removeEventListener('pointerout',resetMagnet)
+    }
+    if (!('IntersectionObserver' in window)) return unbind
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue
@@ -69,21 +119,31 @@ export function App() {
         observer.unobserve(entry.target)
       }
     }, { threshold: .08 })
-    document.querySelectorAll('[data-reveal]').forEach(node => observer.observe(node))
-    return () => observer.disconnect()
+    const observe = (node: Element) => {
+      if (node.matches('[data-reveal]')) observer.observe(node)
+      node.querySelectorAll('[data-reveal]').forEach(child => observer.observe(child))
+    }
+    if (main) observe(main)
+    const changes = new MutationObserver(records => records.forEach(record => record.addedNodes.forEach(node => {
+      if (node instanceof Element && (node instanceof HTMLElement)) observe(node)
+    })))
+    if (main) changes.observe(main, { childList: true, subtree: true })
+    return () => { observer.disconnect(); changes.disconnect(); unbind() }
   }, [])
 
   return <>
     <a href="#conteudo" className="skip-link">Pular para o conteúdo</a>
     <Header />
-    <main id="conteudo">
-      <Hero onBenefit={setBenefit} whatsapp={directContact} />
-      <Benefits selected={benefit} onSelect={setBenefit} />
+    <main id="conteudo" className="solar-page">
+      <EnergyChapter selected={benefit} onSelect={setBenefit} whatsapp={directContact} />
+      <Suspense><SmartHouse /></Suspense>
       <HowItWorks />
-      <About />
+      <Simulator onQuote={updateContact} onProjection={setProjection} />
+      <Suspense><SolarCycle result={projection} /><PhotovoltaicSystem /><Installation /><SolarCity /></Suspense>
       <Services onQuote={quote} />
-      <Simulator onQuote={updateContact} />
+      <Suspense><BeforeAfter result={projection} /><EnvironmentalImpact result={projection} /></Suspense>
       <Projects onQuote={quote} />
+      <About />
       <Trust />
       <FinalCall whatsapp={directContact} />
       <Contact values={contact} onChange={updateContact} />

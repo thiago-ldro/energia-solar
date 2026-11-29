@@ -29,7 +29,7 @@ export function Services({ onQuote }: { onQuote: (type: string) => void }) {
   return <section className="section services" id="servicos" aria-labelledby="services-title">
     <div className="wrap">
       <div className="section-heading" data-reveal><div><p className="kicker"><span /> Serviços</p><h2 id="services-title">Solar para <em>cada imóvel.</em></h2></div><p>Da análise inicial à instalação e ao suporte, percorra as opções para seu projeto.</p></div>
-      <div className="service-grid">{services.map(({ icon: Icon,title,description,type }) => <article className="service-card" key={type} data-reveal>
+      <div className="service-grid">{services.map(({ icon: Icon,title,description,type }) => <article className="service-card" id={'servico-' + type.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, '-')} key={type} data-reveal>
         <span className="service-icon"><Icon size={27} aria-hidden="true" /></span>
         <h3>{title}</h3><p>{description}</p>
         <a href="#contato" className="service-link" onClick={() => onQuote(type)} aria-label={'Solicitar orçamento para ' + title}>Solicitar orçamento <ChevronRight size={17} aria-hidden="true" /></a>
@@ -69,7 +69,7 @@ export function Projects({ onQuote }: { onQuote: (type: string) => void }) {
         <p>{company.demo ? 'Veja exemplos ilustrativos para casas, empresas e propriedades rurais.' : 'Veja como cada sistema se adapta ao local e ao perfil de consumo.'}</p>
       </div>
       <div className="project-filters" role="group" aria-label="Categoria de instalação">
-        {['Todos', ...propertyTypes].map(type => <button type="button" key={type} aria-pressed={filter === type} onClick={() => setFilter(type)}>{type}</button>)}
+        {['Todos', ...propertyTypes.filter(type => projects.some(project => project.type === type))].map(type => <button type="button" key={type} aria-pressed={filter === type} onClick={() => setFilter(type)}>{type}</button>)}
       </div>
       <p className="sr-only" role="status">{shown.length === 1 ? 'Uma instalação exibida' : shown.length + ' instalações exibidas'}</p>
       <div className="project-grid">
@@ -112,7 +112,7 @@ export function FinalCall({ whatsapp }: { whatsapp: string | null }) {
       <div><h2 id="final-title">Comece agora a economizar <em>com energia solar.</em></h2>
         <p>Solicite um orçamento personalizado e descubra a solução ideal para sua casa, empresa ou propriedade.</p>
         <div className="hero-actions"><a className="button button-sun" href="#contato"><Zap size={18} aria-hidden="true" /> Solicitar orçamento</a>
-          <a className="button button-ghost" href={whatsapp ?? '#contato'} target={whatsapp ? '_blank' : undefined} rel={whatsapp ? 'noopener noreferrer' : undefined}><MessageCircle size={18} aria-hidden="true" /> Falar no WhatsApp</a></div></div>
+          <a className="button button-ghost" href={whatsapp ?? '#contato'} target={whatsapp ? '_blank' : undefined} rel={whatsapp ? 'noopener noreferrer' : undefined}><MessageCircle size={18} aria-hidden="true" /> {whatsapp ? 'Falar no WhatsApp' : 'Abrir formulário de contato'}</a></div></div>
     </div>
   </section>
 }
