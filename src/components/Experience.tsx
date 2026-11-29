@@ -73,7 +73,7 @@ export function SolarCycle({ result }: { result: Projection | null }) {
   const status = nighttime ? (battery ? 'Bateria com carga disponível' : 'Rede elétrica') : generation < .12 ? 'Rede elétrica e geração baixa' : 'Geração solar e rede elétrica'
   return <section ref={ref} className="section experience solar-cycle" id="ciclo-solar" aria-labelledby="cycle-title">
     <div className="wrap">
-      <div className="section-heading" data-reveal><div><p className="kicker"><span /> Ciclo solar</p><h2 id="cycle-title" tabIndex={-1}>Quando muda a luz, <em>muda a fonte.</em></h2></div><p>De dia, a geração acompanha o sol. À noite, o imóvel recorre à rede ou a uma bateria, se instalada e com carga.</p></div>
+      <div className="section-heading" data-reveal><div><p className="kicker"><span /> Ciclo solar</p><h2 id="cycle-title">Quando muda a luz, <em>muda a fonte.</em></h2></div><p>De dia, a geração acompanha o sol. À noite, o imóvel recorre à rede ou a uma bateria, se instalada e com carga.</p></div>
       <div className="cycle-grid">
         <div className="scene-console">
           <SolarStage stage={stage} label="Residência solar em um ciclo de amanhecer, tarde, pôr do sol e noite" visible={visible} progress={time} color={sky} />
@@ -85,11 +85,6 @@ export function SolarCycle({ result }: { result: Projection | null }) {
           </div>
         </div>
         <Meter result={result} generation={generation} storage={battery && nighttime} time={time} />
-      </div>
-      <div className="sr-only">
-        <p>Quando tudo apaga, sua energia pode continuar.</p>
-        <p>Com um sistema solar equipado com armazenamento e backup, você pode manter equipamentos essenciais funcionando mesmo durante uma interrupção no fornecimento de energia.</p>
-        <p>Mais do que economia. Energia para quando você precisa.</p>
       </div>
     </div>
   </section>

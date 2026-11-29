@@ -90,7 +90,6 @@ test('cenas respondem aos controles e levam ao serviço correspondente', async (
   await expect(cycle.locator('.cycle-readout')).toContainText('Rede elétrica')
   await cycle.getByRole('checkbox',{name:'Com bateria'}).check()
   await expect(cycle.locator('.cycle-readout')).toContainText('Bateria com carga disponível')
-  await expect(page.getByRole('button', { name:'Pular animação' })).toBeHidden()
   const system = page.locator('#sistema')
   await system.getByRole('group',{name:'Componentes do sistema'}).getByRole('button',{name:'Inversor',exact:true}).click()
   await expect(system.locator('.scene-description')).toContainText('corrente alternada')
@@ -99,43 +98,6 @@ test('cenas respondem aos controles e levam ao serviço correspondente', async (
   await page.getByRole('navigation',{name:'Serviços por tipo de imóvel'}).getByRole('link',{name:'Indústrias'}).click()
   await expect(page).toHaveURL(/#servico-industrial$/)
   await expect(page.locator('#servico-industrial')).toContainText('demanda contratada')
-})
-
-test('apagão cobre a interface, se inverte com a rolagem e pode ser pulado', async ({ page }) => {
-  await page.setViewportSize({ width:390, height:844 })
-  await page.emulateMedia({ reducedMotion:'no-preference' })
-  await page.goto('/')
-  await expect(page.locator('#cycle-title')).toBeVisible()
-  const overlay = page.locator('.outage-viewport')
-  await expect(overlay).toHaveAttribute('data-progress', '0.000')
-  async function scrollToProgress(progress: number, track = true) {
-    await page.locator('#apagao').evaluate((range,amount) => {
-      const bounds = range.getBoundingClientRect()
-      const start = bounds.top + scrollY - innerHeight*.82
-      const end = bounds.bottom + scrollY + innerHeight*.16
-      window.scrollTo({ top:start+(end-start)*amount, behavior:'instant' })
-    },progress)
-    if (track) await expect.poll(async () => Number(await overlay.getAttribute('data-progress'))).toBeCloseTo(progress,1)
-  }
-
-  await scrollToProgress(.4)
-  await expect(overlay).toHaveCSS('position','fixed')
-  await expect(overlay).toHaveCSS('pointer-events','none')
-  expect(await page.evaluate(() => Boolean(document.elementFromPoint(25,25)?.closest('.site-header')))).toBe(true)
-  await expect(page.locator('.outage-darkness')).toHaveCSS('opacity','1')
-  await expect(page.locator('.outage-scatter')).toHaveCSS('opacity','0')
-  await scrollToProgress(.67)
-  await expect(page.locator('.outage-scatter')).toHaveCSS('opacity','1')
-  await expect(page.locator('.outage-story-main')).toHaveCSS('opacity','1')
-  await scrollToProgress(.9)
-  await expect(page.locator('.outage-story-end')).toHaveCSS('opacity','1')
-  await scrollToProgress(.4)
-  await expect(page.locator('.outage-scatter')).toHaveCSS('opacity','0')
-  await page.getByRole('button',{ name:'Pular animação' }).click()
-  await expect(overlay).toBeHidden()
-  await scrollToProgress(.65,false)
-  await expect(overlay).not.toHaveAttribute('data-progress')
-  await expect(overlay).toBeHidden()
 })
 
 test('filtros e detalhes ilustrativos com atalho para orçamento', async ({ page }) => {
